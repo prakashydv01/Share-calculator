@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import {Head} from "vite-react-ssg";
 
 export default function BonusAdjustmentArticlePage() {
   const articleJsonLd = {
@@ -10,12 +10,12 @@ export default function BonusAdjustmentArticlePage() {
     author: { "@type": "Organization", name: "Your Brand Name" },
     datePublished: "2026-06-03",
     mainEntityOfPage: "https://prakash404.com.np/bonus-price-adjustment-guide",
-    image: "https://prakash404.com.np/bonus-share-guide-og.jpg",
+    image: "https://prakash404.com.np/og-images/bonus-share-guide-og.jpg",
   };
 
   return (
     <>
-      <Helmet>
+      <Head>
         <title>Bonus Price Adjustment Guide | How Bonus Issues Affect Share Prices</title>
         <meta name="description" content="Complete guide to bonus price adjustment. Learn the formula behind adjusted share price after bonus issue, see examples, and understand why companies issue bonus shares." />
         <meta name="keywords" content="bonus price adjustment, bonus share price calculation, adjusted share price, bonus issue formula, stock price after bonus" />
@@ -26,12 +26,12 @@ export default function BonusAdjustmentArticlePage() {
         <meta property="og:description" content="Understand the exact formula used to adjust share prices after a bonus announcement. Includes real-world examples and FAQs." />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://prakash404.com.np/bonus-price-adjustment-guide" />
-        <meta property="og:image" content="https://prakash404.com.np/bonus-share-guide-og.jpg" />
+        <meta property="og:image" content="https://prakash404.com.np/og-images/bonus-share-guide-og.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Bonus Price Adjustment Guide" />
         <meta name="twitter:description" content="Learn how bonus issues affect share prices with formula, examples, and detailed explanations." />
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-      </Helmet>
+      </Head>
 
       <div className="p-6 max-w-4xl mx-auto text-gray-900">
         {/* SEO Optimized Title */}

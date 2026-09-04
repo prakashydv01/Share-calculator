@@ -1,84 +1,24 @@
-import React, { lazy } from "react";
-
-const Home = lazy(() => import("../pages/Home"));
-const PrivacyPolicy = lazy(() => import("../pages/Privacy"));
-const DisclaimerPage = lazy(() => import("../pages/Disclaimer"));
-const TermsAndConditions = lazy(() => import("../pages/Terms"));
-const AboutUs = lazy(() => import("../pages/about"));
-const ContactUs = lazy(() => import("../pages/contact"));
-
-const DividendPage = lazy(() =>
-  import("../pages/Dividends/combinedpage")
-);
-
-const StockAveragePage = lazy(() =>
-  import("../pages/stock average/combineAverage")
-);
-
-const BonusAdjustmentPricePage = lazy(() =>
-  import("../pages/Bonus Adjustment price/combinedpage")
-);
-
-const RightSharePriceAdjustmentPage = lazy(() =>
-  import("../pages/Right share price adjustment/combinedClac")
-);
-
-const SIPPage = lazy(() =>
-  import("../pages/SIP Calculator/combinedCalc")
-);
-
-const EMIPage = lazy(() =>
-  import("../pages/EMI Calculator/combined")
-);
+import Layout from "../components/layout";
 
 const routes = [
   {
     path: "/",
-    element: <Home />,
-  },
-  {
-    path: "/privacy",
-    element: <PrivacyPolicy />,
-  },
-  {
-    path: "/disclaimer",
-    element: <DisclaimerPage />,
-  },
-  {
-    path: "/terms",
-    element: <TermsAndConditions />,
-  },
-  {
-    path: "/about",
-    element: <AboutUs />,
-  },
-  {
-    path: "/contact",
-    element: <ContactUs />,
-  },
-  {
-    path: "/dividend",
-    element: <DividendPage />,
-  },
-  {
-    path: "/stock-average",
-    element: <StockAveragePage />,
-  },
-  {
-    path: "/bonus-adjustment-price",
-    element: <BonusAdjustmentPricePage />,
-  },
-  {
-    path: "/right-share-price-adjustment",
-    element: <RightSharePriceAdjustmentPage />,
-  },
-  {
-    path: "/sip-calculator",
-    element: <SIPPage />,
-  },
-  {
-    path: "/emi-calculator",
-    element: <EMIPage />,
+    element: <Layout />,
+    entry: "src/components/layout.jsx",
+    children: [
+      { index: true, lazy: async () => ({ Component: (await import("../pages/Home")).default }) },
+      { path: "privacy", lazy: async () => ({ Component: (await import("../pages/Privacy")).default }) },
+      { path: "disclaimer", lazy: async () => ({ Component: (await import("../pages/Disclaimer")).default }) },
+      { path: "terms", lazy: async () => ({ Component: (await import("../pages/Terms")).default }) },
+      { path: "about", lazy: async () => ({ Component: (await import("../pages/about")).default }) },
+      { path: "contact", lazy: async () => ({ Component: (await import("../pages/contact")).default }) },
+      { path: "dividend", lazy: async () => ({ Component: (await import("../pages/Dividends/combinedpage")).default }) },
+      { path: "stock-average", lazy: async () => ({ Component: (await import("../pages/stock average/combineAverage")).default }) },
+      { path: "bonus-adjustment-price", lazy: async () => ({ Component: (await import("../pages/Bonus Adjustment price/combinedpage")).default }) },
+      { path: "right-share-price-adjustment", lazy: async () => ({ Component: (await import("../pages/Right share price adjustment/combinedClac")).default }) },
+      { path: "sip-calculator", lazy: async () => ({ Component: (await import("../pages/SIP Calculator/combinedCalc")).default }) },
+      { path: "emi-calculator", lazy: async () => ({ Component: (await import("../pages/EMI Calculator/combined")).default }) },
+    ],
   },
 ];
 

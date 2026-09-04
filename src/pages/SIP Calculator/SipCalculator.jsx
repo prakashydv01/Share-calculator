@@ -1,5 +1,6 @@
 import { useState } from 'react';
-
+import { formatCurrency } from "../../utils/formatCurrency";
+// adjust the relative path depth based on where each calculator file sits
 export default function SIPCalculator() {
   // Input states
   const [investmentAmount, setInvestmentAmount] = useState('');
@@ -69,13 +70,7 @@ export default function SIPCalculator() {
     setErrors({});
   };
 
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
+  
 
   const getAmountLabel = () => {
     switch (frequency) {

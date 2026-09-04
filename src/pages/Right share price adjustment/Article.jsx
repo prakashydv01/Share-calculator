@@ -1,24 +1,24 @@
 "use client";
 
-import React from "react";
-import { Helmet } from "react-helmet-async";
+
+import { Head } from "vite-react-ssg";
  // adjust import path
 
 export default function RightsShareAdjustmentArticle() {
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "FinanceArticle",
     headline: "Rights Share Adjustment Calculator – Guide to Adjusted Share Price",
     description: "Free online calculator to find adjusted share price after a rights issue. Learn the formula, see examples, and understand the theoretical value of rights shares.",
-    author: { "@type": "Organization", name: "Your Brand Name" },
+    author: { "@type": "Organization", name: "share calculator" },
     datePublished: "2026-06-03",
-    mainEntityOfPage: "https://prakash404.com.np/rights-share-adjustment-calculator",
-    image: "https://prakash404.com.np/rights-share-guide-og.jpg",
+    mainEntityOfPage: "https://www.prakash404.com.np/rights-share-adjustment-calculator",
+    image: "https://prakash404.com.np/og-images/rights-share-guide-og.jpg",
   };
 
   return (
     <>
-      <Helmet>
+      <Head>
         <title>Rights Share Adjustment Calculator | Adjusted Share Price After Rights Issue</title>
         <meta
           name="description"
@@ -28,7 +28,7 @@ export default function RightsShareAdjustmentArticle() {
           name="keywords"
           content="rights share adjustment calculator, adjusted share price, rights issue formula, theoretical value of right, ex-rights price, Nepal rights share"
         />
-        <meta name="author" content="Your Brand Name" />
+        <meta name="author" content="share calculator" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://prakash404.com.np/rights-share-adjustment-calculator" />
         <meta property="og:title" content="Rights Share Adjustment Calculator – Free Tool & Guide" />
@@ -37,13 +37,13 @@ export default function RightsShareAdjustmentArticle() {
           content="Easily compute the adjusted share price after a rights issue. Instant results with formula breakdown and real examples."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://prakash404.com.np/rights-share-adjustment-calculator" />
+        <meta property="og:url" content="https://www.prakash404.com.np/right-share-price-adjustment" />
         <meta property="og:image" content="https://prakash404.com.np/rights-share-guide-og.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Rights Share Adjustment Calculator" />
         <meta name="twitter:description" content="Free tool to calculate adjusted share price and theoretical value of rights shares." />
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-      </Helmet>
+      </Head>
 
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
         {/* Header */}

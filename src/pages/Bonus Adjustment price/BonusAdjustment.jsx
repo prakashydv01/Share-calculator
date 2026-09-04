@@ -1,5 +1,6 @@
 import { useState } from 'react';
-
+import { formatCurrency } from "../../utils/formatCurrency";
+// adjust the relative path depth based on where each calculator file sits
 export default function BonusShareAdjustmentCalculator() {
   const [marketPrice, setMarketPrice] = useState('');
   const [bonusPercent, setBonusPercent] = useState('');
@@ -27,13 +28,7 @@ export default function BonusShareAdjustmentCalculator() {
     setResult(null);
   };
 
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 2,
-    }).format(value);
-  };
+  
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-2xl shadow-lg border border-gray-200 mt-16">

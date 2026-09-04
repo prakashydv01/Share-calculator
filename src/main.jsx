@@ -1,18 +1,5 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import './index.css';
-import App from './App.jsx';
+import { ViteReactSSG } from "vite-react-ssg";
+import { routes } from "./App.jsx";
+import "./index.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <HelmetProvider>
-        <div className="overflow-x-hidden">
-          <App />
-        </div>
-      </HelmetProvider>
-    </BrowserRouter>
-  </StrictMode>
-);
+export const createRoot = ViteReactSSG({ routes });

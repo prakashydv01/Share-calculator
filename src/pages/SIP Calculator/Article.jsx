@@ -1,4 +1,5 @@
-import { Helmet, HelmetProvider } from 'react-helmet-async';
+import {Head} from "vite-react-ssg";
+import React from "react";
 
 
 export default function SIPCalculatorArticlePage() {
@@ -33,8 +34,7 @@ export default function SIPCalculatorArticlePage() {
   };
 
   return (
-    <HelmetProvider>
-      <Helmet>
+    <><Head>
         <title>SIP Calculator: Calculate Mutual Fund Returns Online | WealthTools</title>
         <meta name="description" content="Use our free SIP calculator to estimate your mutual fund investment growth. Plan monthly/quarterly SIPs, see projected returns, maturity amount." />
         <meta name="keywords" content="SIP calculator, mutual fund calculator, SIP return calculator, systematic investment plan" />
@@ -42,11 +42,12 @@ export default function SIPCalculatorArticlePage() {
         <meta property="og:title" content="SIP Calculator – Estimate Your Investment Returns" />
         <meta property="og:description" content="Plan your future with our easy SIP calculator. Input amount, return, and years to see total corpus." />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://prakash404.com.np/og-images/sip-og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://prakash404.com.np/sip-calculator" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructuredData)}</script>
-      </Helmet>
+      </Head>
 
       {/* White background container – overrides any dark mode */}
       <div className="bg-white text-gray-900">
@@ -133,6 +134,6 @@ export default function SIPCalculatorArticlePage() {
           </div>
         </article>
       </div>
-    </HelmetProvider>
+    </>
   );
 }

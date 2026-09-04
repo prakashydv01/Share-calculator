@@ -49,16 +49,12 @@ export default function EMICalculator() {
     setErrors({});
   };
 
+  // Fixed: was using 'en-IN'/'INR' (Indian Rupee) — this is a Nepal-focused
+  // site, so results must show Nepali Rupees, not Indian Rupees.
   const formatCurrency = (value) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
+    return "Rs. " + new Intl.NumberFormat('en-IN', {
       maximumFractionDigits: 0,
     }).format(value);
-  };
-
-  const formatNumber = (value) => {
-    return new Intl.NumberFormat('en-IN').format(value);
   };
 
   return (
