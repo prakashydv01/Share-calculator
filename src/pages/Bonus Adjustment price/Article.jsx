@@ -40,7 +40,7 @@ export default function BonusAdjustmentArticlePage() {
         </h1>
 
         <p className="mb-6 text-gray-700 text-center">
-          Understand how <strong>bonus issues</strong> affect share prices. Learn the exact formula, see real examples, 
+          Understand how <strong>bonus issue</strong> affect share prices. Learn the exact formula, see real examples, 
           and discover why companies issue bonus shares – all in one simple guide.
         </p>
 
