@@ -1,5 +1,16 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/dividend", "destination": "/dividend.html" },
+    { "source": "/stock-average", "destination": "/stock-average.html" },
+    { "source": "/bonus-adjustment-price", "destination": "/bonus-adjustment-price.html" },
+    { "source": "/right-share-price-adjustment", "destination": "/right-share-price-adjustment.html" },
+    { "source": "/sip-calculator", "destination": "/sip-calculator.html" },
+    { "source": "/emi-calculator", "destination": "/emi-calculator.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/disclaimer", "destination": "/disclaimer.html" },
+    { "source": "/terms", "destination": "/terms.html" }
   ]
 }
