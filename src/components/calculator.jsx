@@ -1,6 +1,17 @@
 import { useState, useEffect, useRef } from "react";
-import { TrendingUp, TrendingDown, Landmark, Receipt, CreditCard, BarChart2, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import {
+  TrendingUp,
+  TrendingDown,
+  Landmark,
+  Receipt,
+  CreditCard,
+  BarChart2,
+  ArrowUpRight,
+  ArrowDownRight,
+  X,
+} from "lucide-react";
 
+// ------------------- Logic (unchanged) -------------------
 const DP_CHARGE = 25;
 const SEBON_RATE = 0.015 / 100;
 const CGT_RATE = 0.075;
@@ -15,21 +26,20 @@ function brokerCommission(amt) {
 
 function fmtNPR(n, fallback = "—") {
   if (n === null || n === undefined || isNaN(n) || n === 0) return fallback;
-  return "Rs\u202f" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "Rs " + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function fmtNPRAlways(n) {
-  return "Rs\u202f" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "Rs " + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+// ------------------- UI Components (minimal & clear) -------------------
 function NumberInput({ label, value, onChange, placeholder, isQty }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[11px] font-semibold tracking-widest uppercase text-gray-400">
-        {label}
-      </label>
+      <label className="text-xs font-medium text-gray-700">{label}</label>
       <div className="relative">
-        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] font-medium text-gray-300 pointer-events-none select-none">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none select-none">
           {isQty ? "qty" : "Rs"}
         </span>
         <input
@@ -37,39 +47,45 @@ function NumberInput({ label, value, onChange, placeholder, isQty }) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full h-11 pl-9 pr-3.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-[15px] font-medium placeholder:text-gray-300 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all duration-150 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-full h-12 pl-8 pr-8 bg-white border border-gray-300 rounded-md text-gray-900 text-base font-medium placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
         />
+        {value && (
+          <button
+            onClick={() => onChange("")}
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
+            aria-label="Clear"
+          >
+            <X size={14} />
+          </button>
+        )}
       </div>
     </div>
   );
 }
 
-function ResultRow({ label, value, icon: Icon, valueClass = "text-gray-800" }) {
+function ResultRow({ label, value, icon: Icon, valueClass = "text-gray-900" }) {
   return (
-    <div className="flex items-center justify-between px-4 py-2.5 rounded-lg hover:bg-gray-50 transition-colors duration-100 group">
-      <span className="flex items-center gap-2 text-[13px] text-gray-400 group-hover:text-gray-500 transition-colors">
-        {Icon && <Icon size={13} className="text-gray-300 shrink-0" />}
+    <div className="flex items-center justify-between px-4 py-2.5">
+      <span className="flex items-center gap-2 text-sm text-gray-600">
+        {Icon && <Icon size={14} className="text-gray-400 shrink-0" />}
         {label}
       </span>
-      <span className={`text-[13px] font-medium tabular-nums ${valueClass}`}>{value}</span>
+      <span className={`text-sm font-medium tabular-nums ${valueClass}`}>{value}</span>
     </div>
   );
 }
 
 function Divider() {
-  return <div className="h-px bg-gray-100 mx-4 my-1" />;
+  return <div className="h-px bg-gray-200 mx-4 my-2" />;
 }
 
 function WaccBadge({ wacc, isBuy }) {
   if (!wacc) return null;
   return (
     <span
-      className={`text-[11px] font-semibold rounded-full px-2.5 py-0.5 tabular-nums ${
-        isBuy
-          ? "bg-blue-50 border border-blue-100 text-blue-500"
-          : "bg-emerald-50 border border-emerald-100 text-emerald-600"
+      className={`text-xs font-semibold rounded px-2 py-0.5 tabular-nums ${
+        isBuy ? "bg-blue-50 text-blue-700" : "bg-green-50 text-green-700"
       }`}
-      style={{ fontFamily: "'DM Mono', monospace" }}
     >
       WACC {fmtNPRAlways(wacc)}
     </span>
@@ -86,7 +102,10 @@ export default function NepalShareCalculator() {
   const prevMode = useRef(mode);
   useEffect(() => {
     if (prevMode.current !== mode) {
-      setBuyPrice(""); setSellPrice(""); setPurchasePrice(""); setQty("");
+      setBuyPrice("");
+      setSellPrice("");
+      setPurchasePrice("");
+      setQty("");
       prevMode.current = mode;
     }
   }, [mode]);
@@ -140,46 +159,33 @@ export default function NepalShareCalculator() {
 
   return (
     <div className="min-h-screen bg-white flex justify-center py-8 px-4 mt-16">
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap'); * { font-family: 'DM Sans', sans-serif; }`}</style>
-
       <div className="w-full max-w-sm">
-
-        {/* header */}
-        <div className="mb-7">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md shadow-blue-200 shrink-0">
+        {/* Header */}
+        <div className="mb-6">
+          <div className="flex items-center gap-2 mb-1">
+            <div className="w-8 h-8 rounded-md bg-blue-500 flex items-center justify-center">
               <BarChart2 size={15} className="text-white" />
             </div>
-            <h1 className="text-[19px] font-semibold text-gray-900 tracking-tight">
-              Nepal Share Calculator
-            </h1>
+            <h1 className="text-lg font-semibold text-gray-900">Nepal Share Calculator</h1>
           </div>
-          <p className="text-[13px] text-gray-400 pl-11">NEPSE · costs &amp; profit estimator</p>
+          <p className="text-sm text-gray-500 pl-10">NEPSE · costs & profit estimator</p>
         </div>
 
-        {/* mode toggle */}
-        <div className="grid grid-cols-2 gap-1 bg-gray-100 border border-gray-200 rounded-xl p-1 mb-5">
+        {/* Mode Toggle */}
+        <div className="grid grid-cols-2 gap-1 bg-gray-100 rounded-md p-1 mb-5">
           {[
-            {
-              key: "buy",
-              label: "Buy",
-              Icon: TrendingUp,
-              activeClass: "bg-white text-blue-600 border border-gray-200 shadow-sm",
-              inactiveClass: "text-gray-400 hover:text-gray-600 border border-transparent",
-            },
-            {
-              key: "sell",
-              label: "Sell",
-              Icon: TrendingDown,
-              activeClass: "bg-white text-emerald-600 border border-gray-200 shadow-sm",
-              inactiveClass: "text-gray-400 hover:text-gray-600 border border-transparent",
-            },
-          ].map(({ key, label, Icon, activeClass, inactiveClass }) => (
+            { key: "buy", label: "Buy", Icon: TrendingUp },
+            { key: "sell", label: "Sell", Icon: TrendingDown },
+          ].map(({ key, label, Icon }) => (
             <button
               key={key}
               onClick={() => setMode(key)}
-              className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-[14px] font-semibold transition-all duration-150 cursor-pointer ${
-                mode === key ? activeClass : inactiveClass
+              className={`flex items-center justify-center gap-2 py-2 rounded text-sm font-medium transition-colors cursor-pointer ${
+                mode === key
+                  ? key === "buy"
+                    ? "bg-white text-blue-600 shadow-sm"
+                    : "bg-white text-green-600 shadow-sm"
+                  : "text-gray-600 hover:bg-gray-200"
               }`}
             >
               <Icon size={14} />
@@ -188,8 +194,8 @@ export default function NepalShareCalculator() {
           ))}
         </div>
 
-        {/* inputs */}
-        <div className="flex flex-col gap-3 mb-5 text-gray-900">
+        {/* Inputs */}
+        <div className="flex flex-col gap-3 mb-5">
           {isBuy ? (
             <>
               <NumberInput label="Buy price" value={buyPrice} onChange={setBuyPrice} placeholder="2500" />
@@ -204,28 +210,24 @@ export default function NepalShareCalculator() {
           )}
         </div>
 
-        {/* result card */}
-        <div className="bg-white border border-gray-300 rounded-2xl overflow-hidden shadow-sm">
-
-          {/* card header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gray-50">
-            <span className="text-[11px] font-semibold tracking-widest uppercase text-gray-600">
+        {/* Result Card */}
+        <div className="border border-gray-300 rounded-lg overflow-hidden">
+          {/* Card Header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+            <span className="text-xs font-medium uppercase tracking-wide text-gray-700">
               {isBuy ? "Purchase summary" : "Sale summary"}
             </span>
-            {isBuy
-              ? <WaccBadge wacc={buyCalc.wacc} isBuy />
-              : <WaccBadge wacc={sellCalc.wacc} isBuy={false} />
-            }
+            {isBuy ? <WaccBadge wacc={buyCalc.wacc} isBuy /> : <WaccBadge wacc={sellCalc.wacc} isBuy={false} />}
           </div>
 
-          {/* rows */}
-          <div className="py-2 text-gray-900">
+          {/* Rows */}
+          <div className="py-1">
             {isBuy ? (
               <>
                 <ResultRow label="Share amount" value={fmtNPR(buyCalc.amt)} icon={Receipt} />
                 <ResultRow label="Broker commission" value={fmtNPR(buyCalc.com)} icon={Landmark} />
                 <ResultRow label="SEBON fee" value={fmtNPR(buyCalc.seb)} icon={Landmark} />
-                <ResultRow label="DP charge" value={fmtNPR(DP_CHARGE, "Rs\u202f25.00")} icon={CreditCard} valueClass="text-gray-400" />
+                <ResultRow label="DP charge" value={fmtNPR(DP_CHARGE, "Rs 25.00")} icon={CreditCard} valueClass="text-gray-500" />
               </>
             ) : (
               <>
@@ -234,7 +236,7 @@ export default function NepalShareCalculator() {
                 <Divider />
                 <ResultRow label="Sell commission" value={fmtNPR(sellCalc.sellCom)} icon={Landmark} />
                 <ResultRow label="SEBON fee" value={fmtNPR(sellCalc.sellSeb)} icon={Landmark} />
-                <ResultRow label="DP charge" value={fmtNPR(DP_CHARGE, "Rs\u202f25.00")} icon={CreditCard} valueClass="text-gray-400" />
+                <ResultRow label="DP charge" value={fmtNPR(DP_CHARGE, "Rs 25.00")} icon={CreditCard} valueClass="text-gray-500" />
                 <ResultRow label="Capital gain tax (7.5%)" value={fmtNPR(sellCalc.tax)} icon={Receipt} />
                 <Divider />
                 <ResultRow
@@ -248,8 +250,8 @@ export default function NepalShareCalculator() {
                   valueClass={
                     sellCalc.netProfit !== null
                       ? sellCalc.isProfit
-                        ? "text-emerald-900 font-semibold"
-                        : "text-red-500 font-semibold"
+                        ? "text-green-600 font-semibold"
+                        : "text-red-600 font-semibold"
                       : "text-gray-900"
                   }
                 />
@@ -257,18 +259,17 @@ export default function NepalShareCalculator() {
             )}
           </div>
 
-          {/* total footer */}
+          {/* Total Footer */}
           <div
-            className={`flex items-center justify-between px-4 py-4 border-t border-gray-100 ${
-              isBuy ? "bg-blue-50" : "bg-emerald-50"
+            className={`flex items-center justify-between px-4 py-4 border-t border-gray-200 ${
+              isBuy ? "bg-blue-50" : "bg-green-50"
             }`}
           >
-            <span className={`text-[14px] font-semibold ${isBuy ? "text-blue-700" : "text-emerald-700"}`}>
+            <span className={`text-sm font-semibold ${isBuy ? "text-blue-800" : "text-green-800"}`}>
               {isBuy ? "Total payable" : "Net received"}
             </span>
             <span
-              className={`text-[18px] font-semibold tabular-nums ${isBuy ? "text-blue-600" : "text-emerald-600"}`}
-              style={{ fontFamily: "'DM Mono', monospace" }}
+              className={`text-lg font-semibold tabular-nums ${isBuy ? "text-blue-700" : "text-green-700"}`}
             >
               {isBuy
                 ? buyCalc.total ? fmtNPRAlways(buyCalc.total) : "—"
@@ -278,15 +279,17 @@ export default function NepalShareCalculator() {
           </div>
         </div>
 
-        {/* info chips */}
-        <div className="flex flex-wrap gap-1.5 mt-4">
+        {/* Info Chips */}
+        <div className="flex flex-wrap gap-2 mt-4">
           {["DP Rs 25", "SEBON 0.015%", "Commission 0.24–0.36%", "CGT 7.5%"].map((chip) => (
-            <span key={chip} className="text-[11px] text-gray-400 bg-gray-50 border border-gray-200 rounded-full px-3 py-1">
+            <span
+              key={chip}
+              className="text-xs text-gray-600 bg-gray-100 rounded-full px-3 py-1"
+            >
               {chip}
             </span>
           ))}
         </div>
-
       </div>
     </div>
   );
