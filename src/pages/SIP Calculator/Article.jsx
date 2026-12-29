@@ -1,137 +1,91 @@
-import {Head} from "vite-react-ssg";
 import React from "react";
+import { Head } from "vite-react-ssg";
+import { Link } from "react-router-dom";
 
+const TITLE = "SIP Calculator Nepal: Mutual Fund SIP Returns";
+const DESCRIPTION =
+  "Free SIP calculator for Nepal. Estimate the future value of a monthly or quarterly mutual fund SIP, with a worked example in rupees.";
+const URL = "https://www.prakash404.com.np/sip-calculator";
+const IMAGE = "https://www.prakash404.com.np/og-images/sip-og-image.jpg";
+
+const faqs = [
+  ["What is a SIP?", "A Systematic Investment Plan is a way of investing a fixed amount regularly, usually every month, in an open-ended mutual fund."],
+  ["What is the minimum SIP amount in Nepal?", "Many schemes start at Rs 1,000 a month and some accept Rs 500. Check the minimum in the scheme’s offer document."],
+  ["Can I stop or withdraw a SIP?", "You can usually stop instalments or redeem open-ended units, but an exit load may apply if you redeem early. Check your scheme’s terms."],
+  ["Are SIP returns guaranteed?", "No. Mutual funds carry market risk and the calculator only estimates results from the return you enter."],
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([name, text]) => ({
+    "@type": "Question",
+    name,
+    acceptedAnswer: { "@type": "Answer", text },
+  })),
+};
+
+const h2 = "text-2xl font-semibold mb-3";
 
 export default function SIPCalculatorArticlePage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FinancialProduct",
-    "name": "SIP Calculator",
-    "description": "Free online SIP calculator to estimate your mutual fund investment returns.",
-    "brand": { "@type": "Brand", "name": "WealthTools" }
-  };
-
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a SIP?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Systematic Investment Plan (SIP) is a method of investing a fixed amount regularly in mutual funds." }
-      },
-      {
-        "@type": "Question",
-        "name": "How is SIP return calculated?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SIP returns are calculated using the future value of a series of periodic payments, factoring in compounding." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is SIP safe?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SIPs in equity mutual funds carry market risk, but historically they have delivered inflation-beating returns over long periods." }
-      }
-    ]
-  };
-
   return (
-    <><Head>
-        <title>SIP Calculator: Calculate Mutual Fund Returns Online | WealthTools</title>
-        <meta name="description" content="Use our free SIP calculator to estimate your mutual fund investment growth. Plan monthly/quarterly SIPs, see projected returns, maturity amount." />
-        <meta name="keywords" content="SIP calculator, mutual fund calculator, SIP return calculator, systematic investment plan" />
-        <meta name="author" content="WealthTools" />
-        <meta property="og:title" content="SIP Calculator – Estimate Your Investment Returns" />
-        <meta property="og:description" content="Plan your future with our easy SIP calculator. Input amount, return, and years to see total corpus." />
+    <>
+      <Head>
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={URL} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://prakash404.com.np/og-images/sip-og-image.jpg" />
+        <meta property="og:url" content={URL} />
+        <meta property="og:image" content={IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://prakash404.com.np/sip-calculator" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructuredData)}</script>
+        <meta name="twitter:image" content={IMAGE} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
 
-      {/* White background container – overrides any dark mode */}
       <div className="bg-white text-gray-900">
-        <article className="max-w-5xl mx-auto px-4 py-8 md:py-12">
-          <header className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">
-              SIP Calculator
-            </h1>
-            <p className="text-lg text-gray-600 mt-3 max-w-2xl mx-auto">
-              Estimate the future value of your systematic investments. Plan your monthly/quarterly SIPs and see the power of compounding.
-            </p>
-          </header>
-
-          {/* Calculator Embed */}
-         
-
-          {/* Article Content */}
-          <div className="prose prose-lg prose-indigo max-w-none">
-            <h2>What is a Systematic Investment Plan (SIP)?</h2>
+        <article className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+          <section>
+            <h2 className={h2}>SIP example in rupees</h2>
             <p>
-              A Systematic Investment Plan (SIP) allows you to invest a fixed amount regularly (monthly/quarterly) in mutual funds. 
-              It instills financial discipline and harnesses the power of rupee cost averaging and compounding.
+              Invest Rs 5,000 every month for 10 years at an assumed 12% annual return. You put in Rs 6,00,000, and it grows to about Rs 11,61,695, a gain of about Rs 5,61,695. This is before any fees or tax.
             </p>
+          </section>
 
-            <h2>How to Use the SIP Calculator?</h2>
-            <ul>
-              <li><strong>Investment Amount:</strong> Enter the amount you wish to invest per period (NPR 500 – 1,00,000).</li>
-              <li><strong>Expected Annual Return:</strong> Choose an expected rate of return (1% to 30%). For equity funds, 12-15% is typical.</li>
-              <li><strong>Investment Period:</strong> Select the number of years you plan to stay invested (1 to 30 years).</li>
-              <li><strong>Frequency:</strong> Choose monthly, quarterly, semi-annually, or annually.</li>
+          <section>
+            <h2 className={h2}>How to use the SIP calculator</h2>
+            <ul className="list-disc list-inside space-y-1">
+              <li>Choose monthly, quarterly, semi-annual or annual investment.</li>
+              <li>Enter the amount you invest each time.</li>
+              <li>Enter the annual return you want to assume and the number of years.</li>
+              <li>Click Calculate to see the amount invested, gain and final value.</li>
             </ul>
-            <p>The calculator instantly shows:</p>
-            <ul>
-              <li><strong>Total Invested:</strong> The sum of all your contributions.</li>
-              <li><strong>Estimated Returns:</strong> The capital gains earned.</li>
-              <li><strong>Maturity Amount:</strong> The final corpus (invested + returns).</li>
-            </ul>
+          </section>
 
-            <h2>Benefits of Using a SIP Calculator</h2>
-            <ul>
-              <li><strong>Goal Planning:</strong> Adjust variables to see if you can reach your target corpus.</li>
-              <li><strong>Compare Scenarios:</strong> Try different amounts, frequencies, or return rates.</li>
-              <li><strong>Understand Compounding:</strong> Visualise how your money grows over time.</li>
-            </ul>
-
-            <h2>Formula Used for SIP Calculation</h2>
-            <p>The maturity amount is calculated using the future value of an annuity due formula:</p>
-            <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm text-gray-800">
-              M = P × [ ((1 + r)^n - 1) / r ] × (1 + r)
-            </pre>
-            <p>
-              Where:<br />
-              <strong>M</strong> = Maturity amount<br />
-              <strong>P</strong> = Periodic investment<br />
-              <strong>r</strong> = Periodic rate of return (annual return / periods per year / 100)<br />
-              <strong>n</strong> = Total number of periods (years × periods per year)
+          <section>
+            <h2 className={h2}>SIP formula</h2>
+            <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">M = P × [((1 + r)^n − 1) / r] × (1 + r)</pre>
+            <p className="mt-2">
+              M is the final value, P is the amount invested each time, r is the annual return divided by the number of instalments per year (as a decimal), and n is the total number of instalments.
             </p>
+          </section>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-xl font-semibold">Is SIP better than lump sum?</h3>
-                <p>SIP reduces the risk of market timing and is ideal for regular income earners. Lump sum may work when markets are undervalued.</p>
+          <section>
+            <h2 className={h2}>Common questions</h2>
+            {faqs.map(([q, a]) => (
+              <div key={q} className="mb-4">
+                <h3 className="text-lg font-semibold">{q}</h3>
+                <p>{a}</p>
               </div>
-              <div>
-                <h3 className="text-xl font-semibold">Can I withdraw my SIP anytime?</h3>
-                <p>Yes, open-ended mutual funds allow partial or full withdrawal at any time, but staying invested longer maximizes returns.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold">What is the minimum SIP amount?</h3>
-                <p>Most mutual funds allow SIPs starting from ₹500 or NPR 500 per month.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold">Are the calculator results guaranteed?</h3>
-                <p>No, the results are estimates based on assumed returns. Actual market returns may vary.</p>
-              </div>
-            </div>
+            ))}
+          </section>
 
-            <h2>Start Your SIP Journey Today</h2>
-            <p>
-              Use the calculator above to set realistic goals. Once you have a target amount, consult a financial advisor or 
-              a registered mutual fund distributor to begin your SIP. Remember, time in the market beats timing the market!
-            </p>
-          </div>
+          <p>
+            Investing in shares too? Try the <Link to="/" className="text-blue-700 underline">Share Calculator Nepal</Link> or the{" "}
+            <Link to="/dividend" className="text-blue-700 underline">Dividend Calculator</Link>.
+          </p>
+          <p className="text-sm text-gray-600">For education only. This is not investment advice.</p>
         </article>
       </div>
     </>

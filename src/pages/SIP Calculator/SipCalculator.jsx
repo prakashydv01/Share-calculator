@@ -85,7 +85,7 @@ export default function SIPCalculator() {
   return (
     <div className="max-w-[550px] mx-auto my-10 p-6 bg-white rounded-2xl shadow-lg font-sans text-gray-900 mt-16">
       <h1 className="text-[1.8rem] font-bold text-center mb-6 text-gray-900">
-        SIP Calculator
+        SIP Calculator Nepal
       </h1>
 
       {/* Frequency Selection */}

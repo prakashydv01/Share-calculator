@@ -1,200 +1,96 @@
 "use client";
 
-
 import { Head } from "vite-react-ssg";
- // adjust import path
+import { Link } from "react-router-dom";
+
+const TITLE = "Right Share Calculator Nepal: Adjusted Price After Right Issue";
+const DESCRIPTION =
+  "Free right share calculator for NEPSE. Find the adjusted price after a right issue, with the formula and a worked example at Rs 100 per right share.";
+const URL = "https://www.prakash404.com.np/right-share-price-adjustment";
+const IMAGE = "https://www.prakash404.com.np/og-images/rights-share-guide-og.jpg";
+
+const faqs = [
+  ["What is a right share?", "It is an offer to existing shareholders to buy more shares of the same company in proportion to what they hold, usually at Rs 100 each in Nepal."],
+  ["Can I sell my right in Nepal?", "Rights entitlements do not trade on NEPSE. Right shares can be sold after you pay for them and they are listed in your demat account."],
+  ["What happens if I do not apply?", "The share price is still adjusted, but you do not get the new shares, so your holding can lose value. Unsubscribed right shares are auctioned."],
+  ["Will the market price match the calculated price?", "Not necessarily. The formula gives the adjusted price after book closure. Trading can move above or below it."],
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([name, text]) => ({
+    "@type": "Question",
+    name,
+    acceptedAnswer: { "@type": "Answer", text },
+  })),
+};
+
+const h2 = "text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3";
 
 export default function RightsShareAdjustmentArticle() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FinanceArticle",
-    headline: "Rights Share Adjustment Calculator – Guide to Adjusted Share Price",
-    description: "Free online calculator to find adjusted share price after a rights issue. Learn the formula, see examples, and understand the theoretical value of rights shares.",
-    author: { "@type": "Organization", name: "share calculator" },
-    datePublished: "2026-06-03",
-    mainEntityOfPage: "https://www.prakash404.com.np/rights-share-adjustment-calculator",
-    image: "https://prakash404.com.np/og-images/rights-share-guide-og.jpg",
-  };
-
   return (
     <>
       <Head>
-        <title>Rights Share Adjustment Calculator | Adjusted Share Price After Rights Issue</title>
-        <meta
-          name="description"
-          content="Calculate the adjusted market price after a rights share issue and the theoretical value of each right. Free online tool with formula, examples, and detailed guide."
-        />
-        <meta
-          name="keywords"
-          content="rights share adjustment calculator, adjusted share price, rights issue formula, theoretical value of right, ex-rights price, Nepal rights share"
-        />
-        <meta name="author" content="share calculator" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://prakash404.com.np/rights-share-adjustment-calculator" />
-        <meta property="og:title" content="Rights Share Adjustment Calculator – Free Tool & Guide" />
-        <meta
-          property="og:description"
-          content="Easily compute the adjusted share price after a rights issue. Instant results with formula breakdown and real examples."
-        />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={URL} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.prakash404.com.np/right-share-price-adjustment" />
-        <meta property="og:image" content="https://prakash404.com.np/rights-share-guide-og.jpg" />
+        <meta property="og:url" content={URL} />
+        <meta property="og:image" content={IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Rights Share Adjustment Calculator" />
-        <meta name="twitter:description" content="Free tool to calculate adjusted share price and theoretical value of rights shares." />
-        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
+        <meta name="twitter:image" content={IMAGE} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
 
-      <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Rights Share Adjustment Calculator & Guide
-          </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Understand how a rights issue affects your share price. Use our free calculator to find the 
-            <strong> adjusted share price (ex‑rights price)</strong> and the 
-            <strong> theoretical value of each right</strong>.
+      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12 space-y-8">
+        <header className="text-center">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Right Share Price Adjustment Calculator Nepal</h1>
+          <p className="text-lg text-gray-600">Find the adjusted NEPSE share price after a right issue.</p>
+        </header>
+
+        <section>
+          <h2 className={h2}>Right share adjustment formula</h2>
+          <p className="bg-gray-100 text-gray-900 p-4 rounded-md my-4 text-center font-mono">
+            Adjusted price = (Market price + Right price × Right %) ÷ (1 + Right %)
           </p>
-        </div>
-
-        {/* Two‑column layout: Left = Article, Right = Calculator */}
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            {/* Section 1 – What is a Rights Issue */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                What Is a Rights Issue?
-              </h2>
-              <p className="text-gray-700 leading-relaxed">
-                A <strong>rights issue</strong> is a corporate action where a company offers existing shareholders the 
-                right to purchase additional shares at a discounted price, typically in proportion to their current holdings. 
-                For example, a <strong>1:2 rights issue</strong> means you can buy 1 new share for every 2 shares you already own.
-              </p>
-              <p className="text-gray-700 leading-relaxed mt-2">
-                This method allows companies to raise capital without diluting existing shareholders disproportionately – 
-                those who don't subscribe can sell their rights in the market.
-              </p>
-            </section>
-
-            {/* Section 2 – How the Adjusted Price Is Calculated */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                Formula for Adjusted Share Price
-              </h2>
-              <p className="text-gray-700 leading-relaxed">
-                The adjusted price (also called the <strong>ex‑rights price</strong>) is the weighted average of the old market price 
-                and the rights issue price, based on the number of shares.
-              </p>
-              <div className="bg-gray-700 p-4 rounded-md my-4 text-center font-mono text-base md:text-lg">
-                Adjusted Price = (Current Price × Existing Shares + Rights Price × Rights Shares) / (Existing Shares + Rights Shares)
-              </div>
-              <p className="text-gray-700 leading-relaxed mt-2">
-                The <strong>theoretical value of a right</strong> is simply the difference between the current market price 
-                and the adjusted price: <code className="bg-gray-100 px-1">Theoretical Right Value = Current Price – Adjusted Price</code>.
-              </p>
-            </section>
-
-            {/* Section 3 – Example */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                Real‑World Example
-              </h2>
-              <div className="bg-blue-50 p-5 rounded-xl border border-blue-200">
-                <p className="font-semibold text-blue-800">📊 Suppose:</p>
-                <ul className="list-disc list-inside text-gray-700 mt-2 space-y-1">
-                  <li>Current Market Price = <strong>Rs. 1,000</strong></li>
-                  <li>Rights Issue Price = <strong>Rs. 500</strong></li>
-                  <li>Existing Shares Held = <strong>10 shares</strong></li>
-                  <li>Rights Shares Offered = <strong>3 shares</strong> (i.e., 3:10 ratio)</li>
-                </ul>
-                <p className="mt-3 text-gray-700">
-                  Adjusted Price = (1000×10 + 500×3) / (10+3) = (10,000 + 1,500) / 13 = <strong>Rs. 884.62</strong><br />
-                  Theoretical Right Value = 1000 – 884.62 = <strong>Rs. 115.38</strong>
-                </p>
-                <p className="text-sm text-gray-600 mt-2">
-                  Each right (entitlement to buy one new share) is theoretically worth Rs. 115.38. Shareholders can sell their rights if they don’t want to subscribe.
-                </p>
-              </div>
-            </section>
-
-            {/* Section 4 – Why Companies Issue Rights Shares */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                Why Do Companies Use Rights Issues?
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                  <span className="font-bold text-green-600">✓</span> <span className="font-bold text-gray-600"><strong>Raise Capital</strong> – Funds for expansion, debt repayment, or working capital. </span>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                  <span className="font-bold text-green-600">✓</span> <span className="font-bold text-gray-600"><strong>Fair Treatment</strong> – Existing shareholders get first priority, avoiding dilution. </span>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                  <span className="font-bold text-green-600">✓</span> <span className="font-bold text-gray-600"><strong>Lower Cost</strong> – Rights issues are cheaper than public offers (no underwriting fees in many cases). </span>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                  <span className="font-bold text-green-600">✓</span> <span className="font-bold text-gray-600"><strong>Discount Incentive</strong> – Shareholders are encouraged to participate due to the discounted price. </span>
-                </div>
-              </div>
-            </section>
-
-            {/* Section 5 – Frequently Asked Questions */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                Frequently Asked Questions
-              </h2>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800">1. What is the ex‑rights date?</h3>
-                  <p className="text-gray-700">
-                    The ex‑rights date is the first day when shares trade without the rights entitlement. If you buy shares on or after this date, you will not receive the rights.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800">2. Can I sell my rights?</h3>
-                  <p className="text-gray-700">
-                    Yes, rights are usually tradable on the stock exchange during the rights trading period. You can sell your rights to other investors.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800">3. What happens if I ignore a rights issue?</h3>
-                  <p className="text-gray-700">
-                    If you do nothing, your rights may expire worthless, or the company may sell them on your behalf and give you the proceeds (depending on regulations). However, your shareholding will be diluted because more shares are issued.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800">4. Is the theoretical right value always accurate?</h3>
-                  <p className="text-gray-700">
-                    No, it is a theoretical calculation based on the current market price just before the ex‑rights date. Actual market prices can differ due to supply/demand, company news, and market sentiment.
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Section 6 – SEO Keywords */}
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-800 border-l-4 border-blue-500 pl-3 mb-3">
-                Key Terms
-              </h2>
-              <p className="text-gray-700">
-                Rights share adjustment, adjusted share price, ex‑rights price, theoretical value of right, rights issue formula, 
-                rights trading Nepal, NEPSE rights adjustment, share dilution calculator.
-              </p>
-            </section>
-          </div>
-
-          {/* Right Column – Calculator Sidebar */}
-          
-        </div>
-
-        {/* Disclaimer Footer */}
-        <footer className="mt-12 pt-6 border-t border-gray-200 text-sm text-gray-500">
-          <p>
-            <strong>Disclaimer:</strong> This tool and article are for educational purposes only. Rights issue terms, tax treatments, 
-            and market prices may vary. Always consult a financial advisor before making investment decisions.
+          <p className="text-gray-700">
+            Use the last traded price before book closure. A 1:2 right issue is 50%, so write it as 0.5 in the formula.
           </p>
-          
+        </section>
+
+        <section>
+          <h2 className={h2}>Right share example</h2>
+          <p className="text-gray-700">
+            You hold 100 shares at Rs 522 and the company offers a 50% right share at Rs 100.
+          </p>
+          <ul className="list-disc list-inside text-gray-700 mt-2 space-y-1">
+            <li>Adjusted price: (522 + 100 × 0.5) ÷ 1.5 = Rs 381.33</li>
+            <li>If you apply: pay Rs 5,000 and hold 150 shares, worth about Rs 57,200</li>
+            <li>Before the issue: 100 shares worth Rs 52,200, so the Rs 57,200 includes your Rs 5,000</li>
+            <li>If you do not apply: 100 shares worth about Rs 38,133, about Rs 14,067 less</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className={h2}>Common questions</h2>
+          {faqs.map(([q, a]) => (
+            <div key={q} className="mb-4">
+              <h3 className="text-lg font-semibold text-gray-800">{q}</h3>
+              <p className="text-gray-700">{a}</p>
+            </div>
+          ))}
+        </section>
+
+        <p className="text-gray-700">
+          Also try the <Link to="/bonus-adjustment-price" className="text-blue-700 underline">Bonus Share Adjustment Calculator</Link> and the{" "}
+          <Link to="/" className="text-blue-700 underline">Share Calculator Nepal</Link>.
+        </p>
+
+        <footer className="pt-6 border-t border-gray-200 text-sm text-gray-500">
+          <strong>Disclaimer:</strong> For education only. Check the company’s right share notice and NEPSE’s adjusted price before deciding.
         </footer>
       </div>
     </>
